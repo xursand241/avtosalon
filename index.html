@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVTOSALON | World-Class Car Marketplace</title>
+
+    <!-- SEO & Metadata -->
+    <meta name="description"
+        content="Premium car marketplace for the most elite vehicles. Buy, compare, and finance your dream car.">
+    <meta name="keywords" content="luxury cars, premium auto, car dealership, buy car, car financing">
+    <meta property="og:title" content="AVTOSALON | Premium Marketplace">
+    <meta property="og:description" content="The gold standard of car marketplaces.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=1200">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">AVTO<span class="highlight">SALON</span></a>
+
+            <div class="nav-menu" id="nav-menu">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Qidirish... / Поиск..." oninput="searchCars()">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="nav-links">
+                    <button id="favorites-btn" class="fav-toggle" onclick="toggleFavoritesView()">
+                        <i class="far fa-heart"></i>
+                        <span id="fav-count">0</span>
+                    </button>
+                    <button id="lang-btn" class="lang-toggle" onclick="toggleLanguage()">RU</button>
+                    <a href="#contact" class="btn-primary" data-i18n="contact">Bog'lanish</a>
+                </div>
+            </div>
+
+            <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 data-i18n="hero_title">Orzuingizdagi avtomobilni toping</h1>
+            <p data-i18n="hero_subtitle">Premium klassdagi eng zamonaviy avtomobillar siz uchun</p>
+            <a href="#marketplace" class="btn-primary" data-i18n="view_cars">Ko'rish</a>
+        </div>
+    </header>
+
+    <!-- Stats Section (Social Proof) -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3 class="stat-number">500+</h3>
+                <p class="stat-label">Sotilgan avtomobillar</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="stat-number">10+</h3>
+                <p class="stat-label">Yillik tajriba</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="stat-number">100%</h3>
+                <p class="stat-label">Mijozlar ishonchi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Section -->
+    <section id="marketplace" class="marketplace">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="marketplace_title">Bizning Avropark</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="filters">
+                <div class="filter-group">
+                    <select id="brand-filter" onchange="filterCars()">
+                        <option value="all" data-i18n="all_brands">Barcha Markalar</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="type-filter" onchange="filterCars()">
+                        <option value="all" data-i18n="all_type">Barcha Turlar</option>
+                        <option value="sedan">Sedan</option>
+                        <option value="suv">SUV</option>
+                        <option value="sport">Sport</option>
+                        <option value="electric" data-i18n="electric">Elektr</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="price-filter" onchange="filterCars()">
+                        <option value="all" data-i18n="all_price">Barcha Narxlar</option>
+                        <option value="low" data-i18n="low_price">$150,000 gacha</option>
+                        <option value="high" data-i18n="high_price">$150,000 dan yuqori</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="car-grid" id="car-grid">
+                <!-- Cars populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-i18n="services_title">Xizmatlarimiz</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Kafolat</h3>
+                    <p>Har bir avtomobil uchun rasmiy va uzoq muddatli kafolat beramiz.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Service</h3>
+                    <p>Professional texnik xizmat ko'rsatish markazimiz mavjud.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Kredit</h3>
+                    <p>Eng qulay shartlar asosida avtokredit xizmatlarini taklif etamiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2 data-i18n="contact_title">Biz bilan bog'laning</h2>
+                <p>Savollaringiz bormi? Bizning mutaxassislarimiz sizga yordam berishga tayyor.</p>
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+998 71 200 00 00</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Toshkent shahri, Yunusobod tumani</span>
+                    </div>
+                </div>
+                <a href="https://t.me/avtosalon" class="btn-primary">Telegram orqali yozish</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">AVTO<span>SALON</span></div>
+            <div class="socials">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="copyright">&copy; 2026 AVTO SALON. Premium Marketplace.</p>
+            <div class="admin-access">
+                <a href="admin.html" class="admin-link">Internal Access</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Compare Bar -->
+    <div id="compare-bar" class="compare-bar">
+        <div class="container compare-inner">
+            <span id="compare-text">0 ta tanlangan</span>
+            <button class="btn-primary" onclick="openCompareModal()">Compare Now</button>
+        </div>
+    </div>
+
+    <!-- Car Detail Modal -->
+    <div id="car-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modal-body">
+                <!-- Data populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

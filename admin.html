@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Admin | AVTOSALON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="admin-body">
+    <!-- Login Wall -->
+    <div id="login-wall" class="login-wall">
+        <div class="login-card">
+            <div class="logo">AVTO<span>SALON</span></div>
+            <h2>Internal Access</h2>
+            <p>Please enter the administrator passcode</p>
+            <div class="input-wrap">
+                <input type="password" id="admin-passcode" placeholder="Passcode (Default: 1234)">
+                <button class="btn-primary" onclick="checkAuth()">Authenticate</button>
+            </div>
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="admin-app" class="admin-wrapper" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">AVTO<span>SALON</span></a>
+                <p class="admin-tag">ADMIN PANEL</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active"><i class="fas fa-car"></i> Fleet Control</a>
+                <a href="#" class="nav-item"><i class="fas fa-chart-line"></i> Analytics</a>
+                <a href="index.html" class="nav-item"><i class="fas fa-eye"></i> Live View</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Secure
+                    Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div class="header-intro">
+                    <h1>Command Center</h1>
+                    <p id="current-date"></p>
+                </div>
+                <button class="btn-primary" onclick="openAddModal()">
+                    <i class="fas fa-plus"></i> Register Vehicle
+                </button>
+            </header>
+
+            <section class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="card-icon"><i class="fas fa-car"></i></div>
+                    <div class="card-data">
+                        <label>Active Fleet</label>
+                        <h2 id="total-cars">0</h2>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="card-icon"><i class="fas fa-building"></i></div>
+                    <div class="card-data">
+                        <label>Luxury Brands</label>
+                        <h2 id="total-brands">0</h2>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="card-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="card-data">
+                        <label>Portfolio Value</label>
+                        <h2 id="avg-price">$0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-table-section">
+                <div class="table-actions">
+                    <div class="search-box">
+                        <input type="text" id="admin-search" placeholder="Search fleet..." oninput="handleSearch()">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Registry ID</th>
+                                <th>Asset</th>
+                                <th>Vehicle Detail</th>
+                                <th>Category</th>
+                                <th>Valuation</th>
+                                <th>Operations</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-car-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="admin-modal" class="modal">
+        <!-- (Modal content remains similar but styled better in CSS) -->
+        <div class="modal-content admin-modal-content">
+            <span class="close-modal" onclick="closeAdminModal()">&times;</span>
+            <div class="admin-modal-body">
+                <h2 id="modal-title">Record New Asset</h2>
+                <form id="car-form" onsubmit="handleCarSubmit(event)">
+                    <input type="hidden" id="car-index">
+                    <div class="form-grid">
+                        <div class="form-group"><label>Brand</label><input type="text" id="form-brand" required></div>
+                        <div class="form-group"><label>Model</label><input type="text" id="form-model" required></div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="form-type">
+                                <option value="sedan">Sedan</option>
+                                <option value="suv">SUV</option>
+                                <option value="sport">Sport</option>
+                                <option value="electric">Electric</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Price ($)</label><input type="number" id="form-price" required>
+                        </div>
+                        <div class="form-group full-width"><label>Image URL</label><input type="text" id="form-image"
+                                required></div>
+                        <div class="form-group"><label>Power (HP)</label><input type="number" id="form-hp"></div>
+                        <div class="form-group"><label>0-100 km/h</label><input type="text" id="form-speed"></div>
+                        <div class="form-group full-width"><label>Description (UZ)</label><textarea id="form-desc-uz"
+                                rows="3"></textarea></div>
+                        <div class="form-group full-width"><label>Description (RU)</label><textarea id="form-desc-ru"
+                                rows="3"></textarea></div>
+                        <input type="hidden" id="form-name-uz">
+                        <input type="hidden" id="form-name-ru">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeAdminModal()">Abort</button>
+                        <button type="submit" class="btn-primary">Execute Change</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <script src="admin.js"></script>
+</body>
+
+</html>
